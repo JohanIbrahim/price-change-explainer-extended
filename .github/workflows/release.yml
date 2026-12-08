@@ -1,0 +1,42 @@
+# release.yml - on a version tag (v1.0.0), build the Windows installer on a Windows runner and attach it to the
+# GitHub Release (SUBMISSION.md 3.5). Nothing secret is used: the installer holds no key.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx vitest run tests/unit
+      - name: Stage the installer files (bundles this Node.js 24 runtime)
+        run: node installer/build.mjs
+      - name: Build the installer with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          $version = '${{ github.ref_name }}'.TrimStart('v')
+          & $iscc "/DAppVersion=$version" installer\pcx.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the installer holds no key
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem installer\Output\*.exe
+          if (Get-ChildItem installer\stage -Recurse -File -Exclude node.exe | Select-String -Pattern 'sk-[A-Za-z0-9_-]{20,}' -Quiet) { throw 'A key was found in the installer files' }
+          "Built $($exe.Name), $([math]::Round($exe.Length / 1MB)) MB"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: installer/Output/*.exe

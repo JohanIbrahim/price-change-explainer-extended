@@ -1,0 +1,28 @@
+.env
+*.key
+node_modules/
+.nuxt/
+.output/
+.data/
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.exe
+*.sqlite
+*.sqlite-*
+*.db
+backups/
+exports/
+company_files/
+# ...but the small fictional sample IS committed (SUBMISSION.md 3.6)
+!sample_data/exports/
+!sample_data/company_files/
+legacy-sap-image.tar
+local_data/
+test-results/
+
+# installer build output (attached to the GitHub Release, never committed)
+installer/stage/
+installer/Output/

@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Source of docs/architecture.png. Re-draw with: node scripts/render-diagram.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture - Price Change Explainer Extended</title>
+<style>
+  body { margin: 0; font: 13px/1.35 "Segoe UI", Arial, sans-serif; color: #1b1f24; background: #fff; }
+  .wrap { width: 1400px; padding: 18px 22px; box-sizing: border-box; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #4a5360; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 250px 1fr 270px; gap: 16px; }
+  .zone { border: 2px dashed #8a94a3; border-radius: 10px; padding: 10px; position: relative; }
+  .zone > h2 { font-size: 14px; margin: 0 0 8px; }
+  .legacy { background: #f3f4f6; }
+  .app { background: #eef5fc; border-color: #0b5cad; border-style: solid; }
+  .ext { background: #fff7e6; border-color: #b7791f; }
+  .box { background: #fff; border: 1.5px solid #6b7785; border-radius: 8px; padding: 7px 9px; margin: 0 0 8px; }
+  .box b { display: block; }
+  .box small { color: #4a5360; display: block; }
+  .ro { border-color: #6b7785; border-style: dashed; }
+  .db { border-color: #0f6b2f; background: #eefaf1; }
+  .ai { border-color: #b7791f; }
+  .guard { border-color: #a3160d; background: #fff1f0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .step { display: grid; grid-template-columns: 24px 1fr; gap: 6px; align-items: start; margin: 0 0 6px; }
+  .n { background: #0b5cad; color: #fff; border-radius: 50%; width: 22px; height: 22px; text-align: center; line-height: 22px; font-weight: 700; font-size: 12px; }
+  .flow { margin-top: 12px; background: #fff; border: 1.5px solid #0b5cad; border-radius: 8px; padding: 10px 12px; }
+  .flow h3 { margin: 0 0 8px; font-size: 14px; }
+  .layouts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .layout { border: 2px solid #4a5360; border-radius: 10px; padding: 10px 12px; }
+  .layout h3 { margin: 0 0 6px; font-size: 14px; }
+  code { font: 12px Consolas, monospace; background: #f3f4f6; padding: 0 3px; border-radius: 3px; }
+  .arrow { color: #0b5cad; font-weight: 700; }
+  .key { color: #a3160d; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Price Change Explainer Extended (Scenario 2): architecture and data flow</h1>
+  <p class="sub">Read only from the legacy system <span class="arrow">→</span> one Nuxt app with SQLite <span class="arrow">→</span> an export file for SAP. Calculations in code; the AI only words the reasons.</p>
+
+  <div class="grid">
+    <div class="zone legacy">
+      <h2>Legacy system (read only, never its database)</h2>
+      <div class="box ro"><b>SAP export files</b><small>SAP_EXPORT_BOM.csv, SAP_EXPORT_COSTED_BOM.csv (CS03), SAP_EXPORT_PRICE_CONDITIONS.csv, SE16_MARA / LFA1 / TCURR.txt</small></div>
+      <div class="box ro"><b>Company Excel files</b><small>price_lists/PriceList_*.xlsx (2026 remarks, 2027 quotes)<br>Old Product Bom/OldBOM_FY2025_*.xlsx</small></div>
+      <div class="box ro"><b>sample_data/</b><small>3 products, cut by sample_data/make-sample.mjs</small></div>
+      <div class="box"><b>SAP (manual entry)</b><small>The item manager keys the approved prices in from the export CSV. Our system never writes to SAP.</small></div>
+    </div>
+
+    <div class="zone app">
+      <h2>The app: Nuxt 4 on Node.js (one process), SQLite file database</h2>
+      <div class="cols">
+        <div>
+          <div class="box"><b>Pages (app/pages)</b><small>supplier/ · manager/ · procurement/ · admin/ · setup.vue · login.vue</small></div>
+          <div class="box guard"><b>Every API route</b><small>requireUser(role) + ownership (supplier_items) · rate limit · same-origin · 64 KB · CSP headers (server/middleware)</small></div>
+          <div class="box"><b>Import</b><small>server/legacy/read.ts, parse.ts → server/utils/importJob.ts; baseline check: our costing = CS03?</small></div>
+        </div>
+        <div>
+          <div class="box"><b>Submissions + approval</b><small>server/utils/submissions.ts: zod checks, one pending per item/date, flag &gt; 30 %, decide(), buildExport()</small></div>
+          <div class="box"><b>Costing (exact decimals)</b><small>server/legacy/costing.ts + server/utils/pricing.ts: effective date (MYT), average of valid prices × rate, SAP rounding</small></div>
+          <div class="box"><b>Audit trail</b><small>server/utils/audit.ts; triggers refuse UPDATE / DELETE</small></div>
+        </div>
+        <div>
+          <div class="box ai"><b>AI explanation</b><small>server/utils/ai.ts + prompts/procurement_v1.md: minimal evidence, untrusted text marked, citations validated, fallback without AI, hourly + daily cost limits</small></div>
+          <div class="box db"><b>SQLite</b><small>users, sessions, audit_log, products, bom_lines, conditions, fx_rates, legacy_remarks, submissions, sap_exports, ai_calls, outbox</small></div>
+          <div class="box"><b>Settings</b><small>environment first, then settings.json (scripts/launch.mjs) · <span class="key">AI key: server only</span></small></div>
+        </div>
+      </div>
+
+      <div class="flow">
+        <h3>One submission, end to end</h3>
+        <div class="cols">
+          <div>
+            <div class="step"><span class="n">1</span><span>Supplier: <code>/supplier</code> form → <code>POST /api/supplier/submissions</code></span></div>
+            <div class="step"><span class="n">2</span><span>Server: role, own item, price format, date ≥ today, reason required; stored <code>pending</code>; item managers notified</span></div>
+            <div class="step"><span class="n">3</span><span>Item manager: <code>/manager</code> queue → <code>POST …/[id]/decision</code> (reject needs a note); audited</span></div>
+          </div>
+          <div>
+            <div class="step"><span class="n">4</span><span>From its effective date the approved price replaces that supplier's SAP price; <code>pricing.ts</code> re-costs the BOM</span></div>
+            <div class="step"><span class="n">5</span><span>Procurement: <code>/procurement</code> → <code>GET /api/products/[code]</code>: new vs SAP vs last year, signed item contributions that add up</span></div>
+            <div class="step"><span class="n">6</span><span><code>POST /api/products/[code]/explain</code>: AI words the reasons, or the answer without AI</span></div>
+          </div>
+          <div>
+            <div class="step"><span class="n">7</span><span>Item manager: <code>/manager/export</code> → <code>POST /api/manager/exports</code>: CSV in SAP list format, each price once</span></div>
+            <div class="step"><span class="n">8</span><span>Someone keys it into SAP; the next SAP export and import confirm it (baseline check)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zone ext">
+      <h2>Outside services</h2>
+      <div class="box ai"><b>AI service (OpenAI-compatible)</b><small>Model gpt-6-luna. Receives only: item codes and names, numbers, approved supplier reasons and 2026 remarks (≤ 200 characters each, marked as untrusted data). Never user names, emails or the key in the page.</small></div>
+      <div class="box guard"><b>Answer checks (in code)</b><small>Every cited source must belong to that item; every quote must be exact; every number must be in the data; else the answer without AI is shown.</small></div>
+      <div class="box"><b>Browser</b><small>Gets HTML and JSON only. httpOnly session cookie; no key, no settings secrets. The key is shown masked (****abcd) on Settings.</small></div>
+    </div>
+  </div>
+
+  <div class="layouts">
+    <div class="layout">
+      <h3>Layout A: from source / Docker (developers, a company server)</h3>
+      <div>git clone → <code>.env</code> (from <code>.env.example</code>) → <code>docker compose up -d --build</code>: image node:24-alpine runs <code>.output/server/index.mjs</code>; database in the <code>appdata</code> volume (<code>/data/pcx.sqlite</code>); legacy folders mounted read only at <code>/legacy</code>; port 127.0.0.1:3000 behind an HTTPS reverse proxy. Developers: <code>npm run build</code>, <code>npm start</code> (the same launcher). CI: <code>.github/workflows/ci.yml</code>.</div>
+    </div>
+    <div class="layout">
+      <h3>Layout B: installed on one Windows PC (no Node, Python or Docker needed)</h3>
+      <div>Setup .exe (Inno Setup, <code>installer/pcx.iss</code>, built by <code>release.yml</code>) puts Node.js, the build, migrations and sample data in <code>%LOCALAPPDATA%\Programs\PriceChangeExplainerExtended</code>. The shortcut runs <code>launch.mjs</code>: reads <code>%APPDATA%\PriceChangeExplainerExtended\settings.json</code>, starts the server on 127.0.0.1 (3000 or a free port), opens the browser; first run shows the setup pop-up (local only). Database: <code>%APPDATA%\…\pcx.sqlite</code>.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

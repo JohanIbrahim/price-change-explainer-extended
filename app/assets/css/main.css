@@ -1,0 +1,315 @@
+/* SAP Fiori Horizon-like look (colours and shapes only; no SAP fonts, logos or other SAP assets), the same look as
+ * Scenario 1. Text colours pass WCAG 2.1 AA (4.5:1) on white and on the page background. Focus is always visible.
+ * Class names are shared by every page: change how they look here, not in the pages. */
+
+:root {
+  /* colours */
+  --sap-primary: #0a6ed1;
+  --sap-primary-hover: #085caf;
+  --sap-primary-pressed: #0854a0;
+  --sap-primary-soft: #eaf3fc;
+  --sap-bg: #f7f7f7;
+  --sap-surface: #ffffff;
+  --sap-surface-alt: #f2f4f5;
+  --sap-border: #d9d9d9;
+  --sap-border-strong: #89919a; /* form fields: 3:1 against white, as WCAG asks for input borders */
+  --sap-text: #32363a;
+  --sap-text-muted: #6a6d70;
+  --sap-success: #107e3e;
+  --sap-success-bg: #f1fdf6;
+  --sap-warning: #e76500;
+  --sap-warning-text: #b44f00;
+  --sap-warning-bg: #fff8d6;
+  --sap-error: #bb0000;
+  --sap-error-bg: #ffeaf4;
+  --sap-info: #0a6ed1;
+  --sap-focus: #0a6ed1;
+
+  /* shape */
+  --sap-radius-sm: 8px;
+  --sap-radius-md: 10px;
+  --sap-radius-lg: 12px;
+  --sap-shadow-sm: 0 0 2px rgba(34, 53, 72, 0.1), 0 2px 4px rgba(34, 53, 72, 0.08);
+
+  /* spacing */
+  --sap-space-1: 4px;
+  --sap-space-2: 8px;
+  --sap-space-3: 12px;
+  --sap-space-4: 16px;
+  --sap-space-5: 24px;
+
+  /* older names, still used by a few pages */
+  --ink: var(--sap-text);
+  --muted: var(--sap-text-muted);
+  --line: var(--sap-border);
+  --brand: var(--sap-primary);
+  --bg: var(--sap-bg);
+  --up: var(--sap-error);
+  --down: var(--sap-success);
+  --warn-bg: var(--sap-warning-bg);
+  --warn: var(--sap-warning-text);
+  --err: var(--sap-error);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 15px/1.5 "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  color: var(--sap-text);
+  background: var(--sap-bg);
+}
+
+a { color: var(--sap-primary); text-decoration: none; }
+a:hover { color: var(--sap-primary-hover); text-decoration: underline; }
+
+:focus-visible { outline: 2px solid var(--sap-focus); outline-offset: 2px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--sap-surface); padding: 8px; z-index: 9; border-radius: var(--sap-radius-sm); }
+
+/* ---------- app shell: header bar ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sap-space-2) var(--sap-space-5);
+  align-items: center;
+  padding: 0 var(--sap-space-5);
+  min-height: 56px;
+  background: var(--sap-surface);
+  border-bottom: 1px solid var(--sap-border);
+  box-shadow: var(--sap-shadow-sm);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sap-space-2);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--sap-text);
+}
+.brand:hover { color: var(--sap-text); text-decoration: none; }
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--sap-radius-sm);
+  background: var(--sap-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* navigation looks like Fiori tabs: the open page has a blue underline */
+.topbar nav { display: flex; flex-wrap: wrap; gap: var(--sap-space-1); align-self: stretch; }
+.topbar nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sap-space-3);
+  color: var(--sap-text);
+  border-bottom: 3px solid transparent;
+}
+.topbar nav a:hover { color: var(--sap-primary); text-decoration: none; background: var(--sap-surface-alt); }
+.topbar nav a.router-link-exact-active { color: var(--sap-primary); font-weight: 600; border-bottom-color: var(--sap-primary); }
+
+.who { margin-left: auto; display: flex; gap: var(--sap-space-3); align-items: center; color: var(--sap-text-muted); }
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sap-primary-soft);
+  color: var(--sap-primary-pressed);
+  font-size: 13px;
+  font-weight: 600;
+}
+.who-name { color: var(--sap-text); }
+
+/* small tags: the role in the header */
+.tag {
+  display: inline-block;
+  padding: 1px var(--sap-space-2);
+  border-radius: var(--sap-radius-sm);
+  background: var(--sap-primary-soft);
+  color: var(--sap-primary-pressed);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ---------- page and cards ---------- */
+
+.page { max-width: 1200px; margin: 0 auto; padding: var(--sap-space-5); }
+
+.card {
+  background: var(--sap-surface);
+  border: 1px solid var(--sap-border);
+  border-radius: var(--sap-radius-lg);
+  box-shadow: var(--sap-shadow-sm);
+  padding: var(--sap-space-4) var(--sap-space-5);
+  margin: var(--sap-space-4) 0;
+}
+.narrow { max-width: 420px; margin: 48px auto; }
+
+h1 { font-size: 26px; font-weight: 600; margin: var(--sap-space-2) 0 var(--sap-space-3); }
+h2 { font-size: 20px; font-weight: 600; margin: var(--sap-space-2) 0 var(--sap-space-3); }
+h3 { font-size: 17px; font-weight: 600; }
+
+/* ---------- forms ---------- */
+
+label { display: block; font-weight: 600; font-size: 14px; margin: var(--sap-space-3) 0 var(--sap-space-1); }
+input, select, textarea {
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  border: 1px solid var(--sap-border-strong);
+  border-radius: var(--sap-radius-sm);
+  background: var(--sap-surface);
+  color: var(--sap-text);
+}
+input:hover, select:hover, textarea:hover { border-color: var(--sap-primary); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; border-color: var(--sap-primary); }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--sap-error); background: var(--sap-error-bg); }
+textarea { min-height: 90px; }
+
+/* ---------- buttons: emphasized (primary), default (secondary), link ---------- */
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 16px;
+  margin-top: var(--sap-space-3);
+  border: 1px solid var(--sap-primary);
+  border-radius: var(--sap-radius-sm);
+  background: var(--sap-primary);
+  color: #fff;
+  cursor: pointer;
+  min-height: 40px;
+}
+button:hover { background: var(--sap-primary-hover); border-color: var(--sap-primary-hover); }
+button:active { background: var(--sap-primary-pressed); border-color: var(--sap-primary-pressed); }
+
+button.secondary {
+  background: var(--sap-surface);
+  color: var(--sap-primary);
+  border: 1px solid var(--sap-border-strong);
+  margin: 2px;
+  padding: 5px 12px;
+  min-height: 32px;
+}
+button.secondary:hover { background: var(--sap-primary-soft); border-color: var(--sap-primary); color: var(--sap-primary-hover); }
+button.secondary:active { background: #d8e9f8; }
+
+button.link { background: none; border: 0; color: var(--sap-primary); padding: 0; margin: 0; min-height: 0; font-weight: 400; }
+button.link:hover { background: none; text-decoration: underline; }
+
+button:disabled { opacity: .6; cursor: progress; }
+
+/* ---------- layout helpers ---------- */
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 var(--sap-space-4); }
+.grid .full { grid-column: 1 / -1; }
+
+/* a card made of figures (the procurement totals): one white tile per figure, like Fiori KPI tiles */
+.card.grid {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: var(--sap-space-3);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.card.grid > div {
+  background: var(--sap-surface);
+  border: 1px solid var(--sap-border);
+  border-radius: var(--sap-radius-lg);
+  box-shadow: var(--sap-shadow-sm);
+  padding: var(--sap-space-3) var(--sap-space-4);
+}
+.card.grid strong { display: inline-block; margin-top: var(--sap-space-1); font-size: 20px; font-weight: 600; }
+
+/* ---------- messages and states ---------- */
+
+.error { color: var(--sap-error); font-weight: 600; }
+.ok { color: var(--sap-success); font-weight: 600; }
+/* a whole message (not a word in a table) gets a light message strip */
+p.error, p.ok, div.error, div.ok {
+  padding: var(--sap-space-2) var(--sap-space-3);
+  border-radius: var(--sap-radius-sm);
+  border: 1px solid currentColor;
+}
+p.error, div.error { background: var(--sap-error-bg); }
+p.ok, div.ok { background: var(--sap-success-bg); }
+
+.flag {
+  background: var(--sap-warning-bg);
+  color: var(--sap-warning-text);
+  padding: 1px var(--sap-space-2);
+  border-radius: var(--sap-radius-sm);
+  font-size: 13px;
+}
+.up { color: var(--sap-error); }
+.down { color: var(--sap-success); }
+
+/* ---------- tables ---------- */
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: var(--sap-space-2) var(--sap-space-3); border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+th { background: var(--sap-surface-alt); color: var(--sap-text-muted); font-weight: 600; }
+tbody tr:hover { background: #fafbfc; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+small, .muted { color: var(--sap-text-muted); }
+
+blockquote {
+  margin: var(--sap-space-1) 0;
+  padding: var(--sap-space-1) var(--sap-space-3);
+  border-left: 3px solid var(--sap-border);
+  color: var(--sap-text);
+}
+
+/* ---------- status bar ---------- */
+
+.statusbar {
+  max-width: 1200px;
+  margin: 0 auto var(--sap-space-5);
+  padding: 0 var(--sap-space-5);
+}
+.statusbar div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sap-space-1) var(--sap-space-5);
+  padding: var(--sap-space-2) var(--sap-space-4);
+  background: var(--sap-surface);
+  border: 1px solid var(--sap-border);
+  border-radius: var(--sap-radius-sm);
+  color: var(--sap-text-muted);
+  font-size: 13px;
+}
+
+/* ---------- accessibility and small screens ---------- */
+
+/* Windows "reduce motion": no animations (this file sets none itself; this covers the browser's smooth scrolling) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms; transition-duration: 0.01ms; scroll-behavior: auto; }
+}
+
+@media (max-width: 1100px) {
+  .page, .statusbar { padding-left: var(--sap-space-4); padding-right: var(--sap-space-4); }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: var(--sap-space-2) var(--sap-space-3); }
+  .topbar nav { align-self: auto; }
+  .topbar nav a { padding: var(--sap-space-2); }
+  .who { margin-left: 0; }
+  /* phones: the round initials stand for the name; the name stays readable for screen readers */
+  .who-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .page, .statusbar { padding-left: var(--sap-space-3); padding-right: var(--sap-space-3); }
+  .card { padding: var(--sap-space-3); }
+  h1 { font-size: 22px; }
+}

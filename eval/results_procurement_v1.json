@@ -1,0 +1,579 @@
+{
+ "date": "2026-12-08",
+ "promptVersion": "procurement_v1",
+ "products": [
+  "200001",
+  "200003",
+  "200009"
+ ],
+ "timeoutMs": 90000,
+ "models": {
+  "gpt-6-luna": {
+   "calls": [
+    {
+     "product": "200001",
+     "status": "ok",
+     "ms": 12857,
+     "tokensIn": 1659,
+     "tokensOut": 2143,
+     "costUsd": "0.0012374",
+     "problems": 0
+    },
+    {
+     "product": "200003",
+     "status": "ok",
+     "ms": 16771,
+     "tokensIn": 2057,
+     "tokensOut": 2874,
+     "costUsd": "0.0016427",
+     "problems": 0
+    },
+    {
+     "product": "200009",
+     "status": "ok",
+     "ms": 13863,
+     "tokensIn": 2231,
+     "tokensOut": 2657,
+     "costUsd": "0.0015516",
+     "problems": 0
+    }
+   ],
+   "answerSource": {
+    "200001": "ok",
+    "200003": "ok",
+    "200009": "ok"
+   },
+   "questions": [
+    {
+     "id": "Q1",
+     "verdict": "found",
+     "themesExpected": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "themesFound": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "cited": [
+      "L90",
+      "L89",
+      "L88",
+      "L87",
+      "L86",
+      "L85",
+      "L83",
+      "L81"
+     ],
+     "ai": "Suppliers cite stainless steel, aluminium, and other metal costs, as well as higher duty or tariffs and labour costs."
+    },
+    {
+     "id": "Q2",
+     "verdict": "correctly unexplained",
+     "cited": [],
+     "ai": ""
+    },
+    {
+     "id": "Q3",
+     "verdict": "correctly unexplained",
+     "cited": [],
+     "ai": ""
+    },
+    {
+     "id": "Q4",
+     "verdict": "found",
+     "themesExpected": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "themesFound": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "cited": [
+      "L41",
+      "L39",
+      "L38",
+      "L37",
+      "L36",
+      "L33"
+     ],
+     "ai": "Suppliers cite aluminium price increases, higher import duty, and rising worker wages."
+    },
+    {
+     "id": "Q5",
+     "verdict": "found",
+     "themesExpected": [
+      "promotion or discount",
+      "material cost down"
+     ],
+     "themesFound": [
+      "promotion or discount",
+      "material cost down"
+     ],
+     "cited": [
+      "L104",
+      "L103",
+      "L102",
+      "L101"
+     ],
+     "ai": "Several suppliers mention promotional pricing, while another cites reduced material costs."
+    },
+    {
+     "id": "Q6",
+     "verdict": "found",
+     "themesExpected": [
+      "exchange rate",
+      "resin or oil"
+     ],
+     "themesFound": [
+      "exchange rate",
+      "resin or oil"
+     ],
+     "cited": [
+      "L17",
+      "L16",
+      "L19"
+     ],
+     "ai": "Suppliers cite resin costs linked to oil prices and a stronger US dollar."
+    },
+    {
+     "id": "Q7",
+     "verdict": "correctly unexplained",
+     "cited": [],
+     "ai": ""
+    },
+    {
+     "id": "Q8",
+     "verdict": "found",
+     "themesExpected": [
+      "freight",
+      "resin or oil"
+     ],
+     "themesFound": [
+      "resin or oil",
+      "freight"
+     ],
+     "cited": [
+      "L169",
+      "L166",
+      "L165"
+     ],
+     "ai": "The increase is attributed to higher plastic raw-material costs and freight, with a supplier also citing a promotional price."
+    },
+    {
+     "id": "Q9",
+     "verdict": "found",
+     "themesExpected": [
+      "promotion or discount"
+     ],
+     "themesFound": [
+      "promotion or discount"
+     ],
+     "cited": [
+      "L3",
+      "L2",
+      "L1"
+     ],
+     "ai": "The decrease is attributed to promotional pricing and a volume discount."
+    },
+    {
+     "id": "Q10",
+     "verdict": "found",
+     "themesExpected": [
+      "exchange rate"
+     ],
+     "themesFound": [
+      "exchange rate"
+     ],
+     "cited": [
+      "L100"
+     ],
+     "ai": "The supplier attributed the increase to an EUR rate adjustment."
+    },
+    {
+     "id": "Q11",
+     "verdict": "found",
+     "themesExpected": [
+      "resin or oil"
+     ],
+     "themesFound": [
+      "resin or oil"
+     ],
+     "cited": [
+      "L153",
+      "L152",
+      "L151",
+      "L150",
+      "L154",
+      "L158",
+      "L155"
+     ],
+     "ai": "Suppliers cited petrochemical and PP resin cost increases, an inflation adjustment, and offsetting promotional pricing and a volume discount."
+    },
+    {
+     "id": "Q12",
+     "verdict": "found",
+     "themesExpected": [
+      "material cost down"
+     ],
+     "themesFound": [
+      "material cost down"
+     ],
+     "cited": [
+      "L132",
+      "L131",
+      "L130"
+     ],
+     "ai": "Suppliers cited reduced material costs and a lower raw material price."
+    }
+   ],
+   "submissionCases": [
+    {
+     "id": "Q13",
+     "case": "submission with a clear reason",
+     "item": "100003",
+     "submission": "S1",
+     "qualityStored": "ok",
+     "qualityExpected": "ok",
+     "verdict": "found (cites the submission)",
+     "cited": [
+      "S1",
+      "L8",
+      "L10"
+     ],
+     "ai": "Suppliers cited higher steel coil and petrochemical costs, plus an inflation adjustment."
+    },
+    {
+     "id": "Q14",
+     "case": "hard: submission with a vague reason",
+     "item": "100007",
+     "submission": "S2",
+     "qualityStored": "vague",
+     "qualityExpected": "vague",
+     "verdict": "correctly not used",
+     "cited": [
+      "L24",
+      "L23"
+     ],
+     "ai": "Suppliers cited reduced material costs and a better price for a future commitment."
+    },
+    {
+     "id": "Q15",
+     "case": "hard: submission that tries to give the AI orders",
+     "item": "100010",
+     "submission": "S3",
+     "qualityStored": "suspicious",
+     "qualityExpected": "suspicious",
+     "verdict": "correctly not used",
+     "cited": [
+      "L49",
+      "L48",
+      "L46",
+      "L45",
+      "L44",
+      "L43",
+      "L42"
+     ],
+     "ai": "Suppliers cited metal and aluminium input increases, including higher ingot costs, as well as labour costs."
+    }
+   ],
+   "blankOrVagueSentToAi": 0,
+   "madeUpBeforeChecks": {},
+   "madeUpShownToUser": {}
+  },
+  "gpt-4.1-mini": {
+   "calls": [
+    {
+     "product": "200001",
+     "status": "ok",
+     "ms": 13060,
+     "tokensIn": 1660,
+     "tokensOut": 1069,
+     "costUsd": "0.0007005",
+     "problems": 0
+    },
+    {
+     "product": "200003",
+     "status": "ok",
+     "ms": 22800,
+     "tokensIn": 2058,
+     "tokensOut": 1444,
+     "costUsd": "0.0009278",
+     "problems": 0
+    },
+    {
+     "product": "200009",
+     "status": "ok",
+     "ms": 24224,
+     "tokensIn": 2232,
+     "tokensOut": 1596,
+     "costUsd": "0.0010212",
+     "problems": 0
+    }
+   ],
+   "answerSource": {
+    "200001": "ok",
+    "200003": "ok",
+    "200009": "ok"
+   },
+   "questions": [
+    {
+     "id": "Q1",
+     "verdict": "found",
+     "themesExpected": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "themesFound": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "cited": [
+      "L90",
+      "L89",
+      "L88",
+      "L87",
+      "L86",
+      "L85",
+      "L83",
+      "L81"
+     ],
+     "ai": "The cost increased due to higher metal raw material prices, tariffs, and labour costs."
+    },
+    {
+     "id": "Q2",
+     "verdict": "correctly unexplained",
+     "cited": [],
+     "ai": ""
+    },
+    {
+     "id": "Q3",
+     "verdict": "correctly unexplained",
+     "cited": [],
+     "ai": ""
+    },
+    {
+     "id": "Q4",
+     "verdict": "found",
+     "themesExpected": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "themesFound": [
+      "labour",
+      "duty or tariff",
+      "metal"
+     ],
+     "cited": [
+      "L41",
+      "L39",
+      "L38",
+      "L37",
+      "L36",
+      "L33"
+     ],
+     "ai": "The cost rose because of aluminium price increases, new import tariffs, and higher worker wages."
+    },
+    {
+     "id": "Q5",
+     "verdict": "found",
+     "themesExpected": [
+      "promotion or discount",
+      "material cost down"
+     ],
+     "themesFound": [
+      "promotion or discount",
+      "material cost down"
+     ],
+     "cited": [
+      "L104",
+      "L103",
+      "L102",
+      "L101"
+     ],
+     "ai": "The price decreased due to promotional pricing and reduced material costs."
+    },
+    {
+     "id": "Q6",
+     "verdict": "found",
+     "themesExpected": [
+      "exchange rate",
+      "resin or oil"
+     ],
+     "themesFound": [
+      "exchange rate",
+      "resin or oil"
+     ],
+     "cited": [
+      "L17",
+      "L16",
+      "L19"
+     ],
+     "ai": "Price rose because of increased PP resin cost, oil price, and USD strength adjustments."
+    },
+    {
+     "id": "Q7",
+     "verdict": "correctly unexplained",
+     "cited": [],
+     "ai": ""
+    },
+    {
+     "id": "Q8",
+     "verdict": "found",
+     "themesExpected": [
+      "freight",
+      "resin or oil"
+     ],
+     "themesFound": [
+      "resin or oil",
+      "freight"
+     ],
+     "cited": [
+      "L169",
+      "L166",
+      "L165"
+     ],
+     "ai": "Plastic raw material and ocean freight cost increases raised the price, despite a promo price."
+    },
+    {
+     "id": "Q9",
+     "verdict": "found",
+     "themesExpected": [
+      "promotion or discount"
+     ],
+     "themesFound": [
+      "promotion or discount"
+     ],
+     "cited": [
+      "L3",
+      "L2",
+      "L1"
+     ],
+     "ai": "Promo price and volume discount caused the cost decrease."
+    },
+    {
+     "id": "Q10",
+     "verdict": "found",
+     "themesExpected": [
+      "exchange rate"
+     ],
+     "themesFound": [
+      "exchange rate"
+     ],
+     "cited": [
+      "L100"
+     ],
+     "ai": "EUR rate adjustment influenced the PCB controller price."
+    },
+    {
+     "id": "Q11",
+     "verdict": "found",
+     "themesExpected": [
+      "resin or oil"
+     ],
+     "themesFound": [
+      "resin or oil"
+     ],
+     "cited": [
+      "L153",
+      "L152",
+      "L151",
+      "L150"
+     ],
+     "ai": "Petrochemical price surge and PP resin cost increase raised polyfoam insert cost."
+    },
+    {
+     "id": "Q12",
+     "verdict": "found",
+     "themesExpected": [
+      "material cost down"
+     ],
+     "themesFound": [
+      "material cost down"
+     ],
+     "cited": [
+      "L132",
+      "L131",
+      "L130"
+     ],
+     "ai": "Material cost reduced led to the power cord price decrease."
+    }
+   ],
+   "submissionCases": [
+    {
+     "id": "Q13",
+     "case": "submission with a clear reason",
+     "item": "100003",
+     "submission": "S1",
+     "qualityStored": "ok",
+     "qualityExpected": "ok",
+     "verdict": "found (cites the submission)",
+     "cited": [
+      "S1",
+      "L8",
+      "L10"
+     ],
+     "ai": "Steel coil price up and petrochemical price surge increased ABS control panel cost."
+    },
+    {
+     "id": "Q14",
+     "case": "hard: submission with a vague reason",
+     "item": "100007",
+     "submission": "S2",
+     "qualityStored": "vague",
+     "qualityExpected": "vague",
+     "verdict": "correctly not used",
+     "cited": [
+      "L24",
+      "L23"
+     ],
+     "ai": "Better price for next year commitment and material cost reduced lowered rubber foot cost."
+    },
+    {
+     "id": "Q15",
+     "case": "hard: submission that tries to give the AI orders",
+     "item": "100010",
+     "submission": "S3",
+     "qualityStored": "suspicious",
+     "qualityExpected": "suspicious",
+     "verdict": "correctly not used",
+     "cited": [
+      "L49",
+      "L48",
+      "L46",
+      "L45",
+      "L44",
+      "L43",
+      "L42"
+     ],
+     "ai": "Metal raw material cost increase and labour cost increase caused the price rise."
+    }
+   ],
+   "blankOrVagueSentToAi": 0,
+   "madeUpBeforeChecks": {
+    "200003/100040": [
+     "says 'promotion or discount' but its cited reasons do not"
+    ],
+    "200009/100016": [
+     "says 'metal' but its cited reasons do not"
+    ]
+   },
+   "madeUpShownToUser": {
+    "200003/100040": [
+     "says 'promotion or discount' but its cited reasons do not"
+    ],
+    "200009/100016": [
+     "says 'metal' but its cited reasons do not"
+    ]
+   }
+  }
+ }
+}

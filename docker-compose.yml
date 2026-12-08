@@ -1,0 +1,21 @@
+# docker compose up -d --build   (settings come from .env; see .env.example)
+services:
+  app:
+    build: .
+    image: price-change-explainer-extended:1.0
+    env_file: .env
+    environment:
+      NUXT_EXPORTS_DIR: /legacy/exports
+      NUXT_COMPANY_DIR: /legacy/company_files
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"   # put a reverse proxy with HTTPS in front for real use (runbook)
+    volumes:
+      - appdata:/data                                 # the database survives restarts
+      - ./backups:/backups                            # backup files
+      - ${LEGACY_EXPORTS_DIR:-./sample_data/exports}:/legacy/exports:ro
+      - ${LEGACY_COMPANY_DIR:-./sample_data/company_files}:/legacy/company_files:ro
+    restart: unless-stopped
+    stop_grace_period: 15s
+
+volumes:
+  appdata:
