@@ -100,7 +100,7 @@ Status key: [x] done and verified · [~] built, not yet verified · [ ] not star
 ## Pending (needs Johan)
 - [x] GitHub user name JohanIbrahim filled in (READMEs, DEVELOPING, `johan_ibrahim_capstone1.txt`)
 - [ ] Commit and push yourself; push tag `v1.0.0`; check the Release has the Setup .exe and both Actions runs are green
-- [ ] Upload `scenario2_demo.webm` (GITHUB_GUIDE.md step 6) and paste the link under "Demo video" in the README
+- [x] Uploaded `scenario2_demo.webm` (GITHUB_GUIDE.md step 6) and pasted the link under "Demo video" in the README
 - [ ] Clean-PC install test (this PC is Windows 11 Home: no Windows Sandbox) (`docs/installer_test.md`)
 - [ ] Optional: a stopwatch rehearsal to replace the reading estimates in Time saved
 - [ ] Read the improvement plan and make it your own; be ready to explain it and the code in the live demo

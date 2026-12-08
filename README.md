@@ -16,9 +16,7 @@ go to [Price change explainer](https://github.com/JohanIbrahim/price-change-expl
 
 ## Demo video
 
-**PENDING (upload):** the video is recorded (2:41, with subtitles, real program and real AI answer). Upload it to
-GitHub as `GITHUB_GUIDE.md` step 6 says and paste the `https://github.com/user-attachments/...` link on its own line
-here, replacing this paragraph. The script is in `docs/demo_script.md`.
+https://github.com/user-attachments/assets/94b6cdd9-20e8-4df0-a6a9-55a123eb78bf
 
 ![Architecture and data flow](docs/architecture.png)
 
