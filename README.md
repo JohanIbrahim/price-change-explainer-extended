@@ -225,27 +225,40 @@ is an estimate too. A stopwatch rehearsal by a real buyer and item manager would
 
 ## Improvement plan
 
-What I would do next, in this order. Effort is my estimate for one developer.
+**The main risk is that suppliers will not use it.** The system works, but today suppliers e-mail an Excel file and
+they are used to that. Some will log in, some will not, and some will never do so. If only a few suppliers use the
+page, the company has two ways of working at the same time. So I would not roll it out to everyone at once. I would
+start small, learn what stops suppliers from using it, and fix that first.
+
+The second thing that must be clear before going live is **who keeps SAP in step**. The system never writes into SAP;
+it produces an export file. In my view the **SAP key user** should key that file into SAP **within 2 working days**
+of the approval. The next legacy import's baseline check then shows whether SAP and the system still agree.
+
+**What I would do, in this order** (effort is my estimate for one developer):
 
 | # | Change | Why | Effort | Cost | Who has to change |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Pilot with 3–5 suppliers** for one month, with a 30-minute training and a one-page guide | Adoption is the main risk, not the code | 1 week (guide, training, support) | staff time | item managers train; pilot suppliers use the page |
-| 2 | **Users change their own password**, and an e-mailed link to reset it | Today an administrator sets passwords (`docs/runbook.md`) | 3 days | none | nobody |
-| 3 | **Real e-mail** for notifications (the outbox table is already there) | People do not watch the page all day | 2 days | a mail service, about US$0–15 a month | IT provides the mail account |
-| 4 | **Bulk upload** of a price list (Excel) for suppliers with many items, each row still needing a reason | Suppliers with 50 items will not type 50 forms | 1 week | none | suppliers with many items |
+| 1 | **Pilot with 3–5 suppliers** for one month, with a 30-minute training and a one-page guide | Adoption is the main risk. The pilot shows whether suppliers will use it, and why not | 1 week (guide, training, support) | staff time | item managers train; pilot suppliers use the page |
+| 2 | **Agree the SAP rule:** the SAP key user keys in the approved prices within 2 working days | Prices must not drift apart between SAP and the system | 1 day of process work | none | the SAP key user and the item manager |
+| 3 | **Bulk upload** of a price list (Excel), each row still needing a reason | Suppliers with 50 items will not type 50 forms; this is the most likely reason for them to refuse | 1 week | none | suppliers with many items |
+| 4 | **Real e-mail** for notifications (the outbox table is already there) | Nobody watches the page all day | 2 days | a mail service, about US$0–15 a month | IT provides the mail account |
 | 5 | **A deputy approver** and a reminder after 2 days in the queue | Approvals must not stop when the item manager is away | 2 days | none | management names the deputy |
-| 6 | **Agree who keys the SAP export in, and within how many days**; the next import's baseline check shows when SAP and this system disagree | Prices must not drift between SAP and the system | 1 day of process work | none | the SAP key user and the item manager |
-| 7 | **Company server and HTTPS** (Docker image as built, reverse proxy, nightly backup as in the runbook) | Real use by suppliers outside the office | 1 week with IT | server about US$10–20 a month | IT |
+| 6 | **Users change and reset their own password** | Today an administrator sets passwords (`docs/runbook.md`), which does not scale to many suppliers | 3 days | none | nobody |
+| 7 | **Company server with HTTPS** (Docker image as built, reverse proxy, nightly backup as in the runbook) | Needed before suppliers outside the office can use it | 1 week with IT | server about US$10–20 a month | IT |
 
-**What happens to suppliers who never log in:** the item manager keeps entering their e-mailed prices in the old way;
-they reach this system with the next legacy import, with the price-list remark as the reason. The pilot shows how many
-these are.
+**Why this order:** steps 1 and 2 are about people and process, and they decide whether the system is worth rolling out
+at all, so they come first. Steps 3–5 remove the reasons suppliers and managers would give for not using it. Steps 6–7
+are needed for a full roll-out, but not for a small pilot.
+
+**What happens to suppliers who never log in:** the item manager keeps handling their e-mailed prices the old way. Those
+prices reach the system with the next legacy import, with the price-list remark as the reason. The pilot shows how many
+such suppliers there are.
 
 **Risks:**
-- Suppliers do not adopt it. The pilot (step 1) tells us before a full roll-out; Scenario 1 keeps working meanwhile.
-- A true-sounding but wrong reason gets approved. The reason is the supplier's claim; the audit trail shows who approved
-  what, and large changes are flagged.
-- The approved price is not keyed into SAP. The baseline check after each import shows the difference.
+- Suppliers do not adopt it. The pilot tells us before a full roll-out, and Scenario 1 keeps working in the meantime.
+- A true-sounding but wrong reason gets approved. The reason is the supplier's claim; large changes are flagged, and the
+  audit trail shows who approved what.
+- The approved price is not keyed into SAP in time. The baseline check after each import shows the difference.
 
 ## Evidence
 
